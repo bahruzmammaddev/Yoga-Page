@@ -8,10 +8,25 @@ menuBtn.addEventListener("click", () => {
     "class",
     isOpen ? "ri-close-line" : "ri-menu-4-line",
   );
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
 });
-navLinks.addEventListener("click", () => {
-  navLinks.classList.remove("open");
-  menuBtnIcon.setAttribute("class", "ri-menu-4-line");
+navLinks.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    navLinks.classList.remove("open");
+    menuBtnIcon.setAttribute("class", "ri-menu-4-line");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open navigation menu");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    navLinks.classList.remove("open");
+    menuBtnIcon.setAttribute("class", "ri-menu-4-line");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open navigation menu");
+  }
 });
 const scrollRevealOption = {
   distance: "50px",
